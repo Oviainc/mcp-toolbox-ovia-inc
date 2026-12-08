@@ -10,24 +10,24 @@ We maintain this fork of [googleapis/mcp-toolbox](https://github.com/googleapis/
 
 ## What this is
 
-MCP Toolbox for Databases is an open-source Model Context Protocol (MCP) server that connects AI agents, IDEs, and applications directly to enterprise databases. The upstream README sets out a dual purpose: a ready-to-use MCP server with prebuilt generic tools for exploring schemas, querying data, and generating database-aware code from an MCP client, and a custom tools framework for building specialized, secure tools for production agents — structured queries, semantic search, and natural-language-to-SQL capabilities defined in advance rather than generated freely at run time.
+MCP Toolbox for Databases is an open-source Model Context Protocol (MCP) server that connects AI agents, IDEs, and applications directly to enterprise databases. The upstream README sets out a dual purpose: a ready-to-use MCP server with prebuilt generic tools for exploring schemas, querying data, and generating database-aware code from an MCP client, and a custom tools framework for building specialized, secure tools for production agents, structured queries, semantic search, and natural-language-to-SQL capabilities defined in advance rather than generated freely at run time.
 
-The configuration surface is a `tools.yaml` file: sources define the databases a toolbox can reach, tools define the actions an agent can take against a source (type, parameters, and statement), toolsets group tools for a given agent or application, and prompts and resources carry reusable interaction patterns and read-only content. The prebuilt configurations cover Google Cloud databases — AlloyDB, BigQuery, Cloud SQL for PostgreSQL, MySQL, and SQL Server, Spanner, Firestore, and Knowledge Catalog — and a wide range beyond: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, MongoDB, Redis, Elasticsearch, CockroachDB, ClickHouse, Couchbase, Neo4j, Snowflake, Trino, and more, as listed upstream. The server is written in Go, handles connection pooling, integrated authentication, and OpenTelemetry observability out of the box, and ships SDKs for Python, JavaScript/TypeScript, Go, and Java, plus a Toolbox UI for testing tools and a facility for generating agent skills.
+The configuration surface is a `tools.yaml` file: sources define the databases a toolbox can reach, tools define the actions an agent can take against a source (type, parameters, and statement), toolsets group tools for a given agent or application, and prompts and resources carry reusable interaction patterns and read-only content. The prebuilt configurations cover Google Cloud databases, AlloyDB, BigQuery, Cloud SQL for PostgreSQL, MySQL, and SQL Server, Spanner, Firestore, and Knowledge Catalog, and a wide range beyond: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, MongoDB, Redis, Elasticsearch, CockroachDB, ClickHouse, Couchbase, Neo4j, Snowflake, Trino, and more, as listed upstream. The server is written in Go, handles connection pooling, integrated authentication, and OpenTelemetry observability out of the box, and ships SDKs for Python, JavaScript/TypeScript, Go, and Java, plus a Toolbox UI for testing tools and a facility for generating agent skills.
 
 ## Story
 
-Upstream opened the project under the googleapis organization on June 7, 2024. The project began as “Gen AI Toolbox for Databases” — development predated MCP — and the repository was later renamed from genai-toolbox to mcp-toolbox to align with MCP compatibility, as the upstream README records. The renaming matters for evaluation: the project started as a database-access layer for generative AI applications and became a standards-shaped server once the Model Context Protocol gave agents a common way to discover and call tools.
+Upstream opened the project under the googleapis organization on June 7, 2024. The project began as “Gen AI Toolbox for Databases”, development predated MCP, and the repository was later renamed from genai-toolbox to mcp-toolbox to align with MCP compatibility, as the upstream README records. The renaming matters for evaluation: the project started as a database-access layer for generative AI applications and became a standards-shaped server once the Model Context Protocol gave agents a common way to discover and call tools.
 
-We forked the project into the Oviainc collection on September 17, 2026, at the September 16, 2026 upstream snapshot. The fork sits in our collection in the coding-agent tooling group, beside the terminal, context, and interface forks we evaluate side by side. Where those projects run an agent, shape an agent's context, or present an agent's work, this one covers the step underneath all three: how an agent reaches governed data — a database the agent can query through defined tools, with access, parameters, and statements set by a developer in advance.
+We forked the project into the Oviainc collection on September 17, 2026, at the September 16, 2026 upstream snapshot. The fork sits in our collection in the coding-agent tooling group, beside the terminal, context, and interface forks we evaluate side by side. Where those projects run an agent, shape an agent's context, or present an agent's work, this one covers the step underneath all three: how an agent reaches governed data, a database the agent can query through defined tools, with access, parameters, and statements set by a developer in advance.
 
-What we evaluate here is the boundary between an agent and a database — how prebuilt tools compare with custom tools defined in `tools.yaml`, how restricted access, structured queries, and integrated authentication keep a powerful capability safe to expose, how connection pooling and OpenTelemetry observability behave under real workloads, and how the connector breadth holds up across the databases that business intelligence work actually touches, from BigQuery and PostgreSQL to SQL Server and MongoDB. SDK fit matters as well: the same toolbox has to serve agents built in different languages and frameworks.
+What we evaluate here is the boundary between an agent and a database, how prebuilt tools compare with custom tools defined in `tools.yaml`, how restricted access, structured queries, and integrated authentication keep a powerful capability safe to expose, how connection pooling and OpenTelemetry observability behave under real workloads, and how the connector breadth holds up across the databases that business intelligence work actually touches, from BigQuery and PostgreSQL to SQL Server and MongoDB. SDK fit matters as well: the same toolbox has to serve agents built in different languages and frameworks.
 
 Where the project fits our work:
 
-- **AI agents** — the core fit. Agents that answer questions or take action over business data need a governed data-access layer, not ad hoc credentials and free-form queries. MCP Toolbox is a leading open candidate for that layer.
-- **Context engineering** — a tool definition is a context decision: the sources, tools, toolsets, prompts, and resources a toolbox exposes decide exactly what an agent can see and do. Curating that surface is context engineering at the data boundary.
-- **Business intelligence and data** — the direct fit. Database access underpins reporting, dashboards, and analysis; prebuilt exploration tools and custom NL2SQL-style tools map to the two modes of BI delivery, exploration and repeatable production queries.
-- **Virtual production** — production work runs on operational and catalogue databases, and review or reporting agents over that data need the same governed access pattern. A single toolbox model across many database types fits that shape of work.
+- **AI agents**, the core fit. Agents that answer questions or take action over business data need a governed data-access layer, not ad hoc credentials and free-form queries. MCP Toolbox is a leading open candidate for that layer.
+- **Context engineering**, a tool definition is a context decision: the sources, tools, toolsets, prompts, and resources a toolbox exposes decide exactly what an agent can see and do. Curating that surface is context engineering at the data boundary.
+- **Business intelligence and data**, the direct fit. Database access underpins reporting, dashboards, and analysis; prebuilt exploration tools and custom NL2SQL-style tools map to the two modes of BI delivery, exploration and repeatable production queries.
+- **Virtual production**, production work runs on operational and catalogue databases, and review or reporting agents over that data need the same governed access pattern. A single toolbox model across many database types fits that shape of work.
 
 ## Modifications by Ovia Inc
 
@@ -35,19 +35,19 @@ Documentation only. Upstream code and content are unchanged from the fork point,
 
 ## Sync status
 
-This fork carries documentation commits of our own on top of the September 16, 2026 fork-point snapshot (upstream commit 7ed7f55, “ci: parameterize exit gate configuration”), and upstream is 113 commits ahead at the time of this pass, with the v1.16.0 release published on November 5, 2026. No sync has been applied on this pass: with database connectors and prebuilt tool definitions moving steadily upstream, a sync is a deliberate step, taken after a review of what changed in the connectors and the configuration surface, rather than an automatic merge — and the fork's value as an evaluation reference depends on knowing exactly which snapshot is under review. The upstream README below is the fork-point version, preserved as received.
+This fork carries documentation commits of our own on top of the September 16, 2026 fork-point snapshot (upstream commit 7ed7f55, “ci: parameterize exit gate configuration”), and upstream is 113 commits ahead at the time of this pass, with the v1.16.0 release published on November 5, 2026. No sync has been applied on this pass: with database connectors and prebuilt tool definitions moving steadily upstream, a sync is a deliberate step, taken after a review of what changed in the connectors and the configuration surface, rather than an automatic merge, and the fork's value as an evaluation reference depends on knowing exactly which snapshot is under review. The upstream README below is the fork-point version, preserved as received.
 
 ## Related repositories
 
-- [ai-services](https://github.com/Oviainc/ai-services) — our flagship site: AI agents, machine learning in production, and AI products for business
-- [data-science](https://github.com/Oviainc/data-science) — our own data-science foundation repository, the data shelf this toolbox serves
-- [a2ui-ovia-inc](https://github.com/Oviainc/a2ui-ovia-inc) — the presentation layer for agents, from the same tooling group
-- [agents-cli-ovia-inc-studio-labs](https://github.com/Oviainc/agents-cli-ovia-inc-studio-labs) — the CLI and skills for building, evaluating, and deploying agents, evaluated alongside this fork
-- [Graft-ovia-inc](https://github.com/Oviainc/Graft-ovia-inc) — a local context graph for coding agents, from the same tooling group
+- [ai-services](https://github.com/Oviainc/ai-services), our flagship site: AI agents, machine learning in production, and AI products for business
+- [data-science](https://github.com/Oviainc/data-science), our own data-science foundation repository, the data shelf this toolbox serves
+- [a2ui-ovia-inc](https://github.com/Oviainc/a2ui-ovia-inc), the presentation layer for agents, from the same tooling group
+- [agents-cli-ovia-inc-studio-labs](https://github.com/Oviainc/agents-cli-ovia-inc-studio-labs), the CLI and skills for building, evaluating, and deploying agents, evaluated alongside this fork
+- [Graft-ovia-inc](https://github.com/Oviainc/Graft-ovia-inc), a local context graph for coding agents, from the same tooling group
 
 ## Working with us
 
-Start from our site: https://oviainc.github.io/ai-services/ — the contact form there is the fastest way to reach us.
+Start from our site: https://oviainc.github.io/ai-services/, the contact form there is the fastest way to reach us.
 
 ## Licence
 
@@ -55,7 +55,7 @@ Apache-2.0. See LICENSE in this repository. The licence stands as received, and 
 
 ---
 
-Ovia Inc — Artificial Intelligence & Context Engineering. Based in Canada, working wherever the work is.
+Ovia Inc, Artificial Intelligence & Context Engineering. Based in Canada, working wherever the work is.
 
 ---
 
